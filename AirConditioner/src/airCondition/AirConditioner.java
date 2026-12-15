@@ -31,6 +31,6 @@ public class AirConditioner {
     }
 
     public void decrease() {
-        temperature += -1;
+        temperature -= 1;
     }
 }
