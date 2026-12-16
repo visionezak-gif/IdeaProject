@@ -12,34 +12,34 @@ public class AccountTest {
     @Test
     public void testThatAccountIsZero() {
 
-        AccountCreation account = new AccountCreation();
+        AccountCreation account = new AccountCreation("Vision", "5576");
 
-        Assertions.assertEquals(0, account.getBalance());
+        Assertions.assertEquals(0, account.getBalance("5576"));
 
     }
 
     @Test
     public void testThatICanDeposit5KTMyAccountBalance() {
-        AccountCreation account = new AccountCreation();
-        Assertions.assertEquals(0, account.getBalance());
+        AccountCreation account = new AccountCreation("Vision", "5576");
+        Assertions.assertEquals(0, account.getBalance("5576"));
 
 
         account.deposit(5000);
-        Assertions.assertEquals(5000, account.getBalance());
+        Assertions.assertEquals(5000, account.getBalance("5576"));
 
     }
 
 
     @Test
     public void testThatIwithdrew2K_balanceIs3K() {
-        AccountCreation account = new AccountCreation();
-        account.setPin("7768");
+        AccountCreation account = new AccountCreation("Vision", "5576");
+
         account.deposit(5000);
-        Assertions.assertEquals(5000, account.getBalance());
+        Assertions.assertEquals(5000, account.getBalance("5576"));
 
 
-        account.withdrawal(2000, "7768");
-        Assertions.assertEquals(3000, account.getBalance());
+        account.withdrawal(2000, "5576");
+        Assertions.assertEquals(3000, account.getBalance("5576"));
 
 
     }
@@ -47,16 +47,16 @@ public class AccountTest {
 
     @Test
     public void testThatYouCannotWithdrawMoneyLowerThanZero() {
-        AccountCreation account = new AccountCreation();
+        AccountCreation account = new AccountCreation("Vision", "5576");
 
-        Assertions.assertEquals(0, account.getBalance());
+        Assertions.assertEquals(0, account.getBalance("5576"));
 
         account.deposit(5000);
-        Assertions.assertEquals(5000, account.getBalance());
+        Assertions.assertEquals(5000, account.getBalance("5576"));
 
 
         account.smallWithdrawal(-5000);
-        Assertions.assertEquals(0, account.getBalance());
+        Assertions.assertEquals(0, account.getBalance("5576"));
 
 
     }
@@ -64,10 +64,7 @@ public class AccountTest {
 
     @Test
     public void testThatYouCannotWithdrawMoneyWithoutPin() {
-        AccountCreation account = new AccountCreation();
-
-        account.setPin("9261");
-
+        AccountCreation account = new AccountCreation("Vision", "5576");
 
         assertThrows(IllegalArgumentException.class, () -> account.withdrawal(10_000, "9251"));
 
@@ -76,9 +73,7 @@ public class AccountTest {
 
     @Test
     public void testThatYouCannotWithdrawMoreThanWhatYouHaveWithCorrectPin() {
-        AccountCreation account = new AccountCreation();
-
-        account.setPin("9261");
+        AccountCreation account = new AccountCreation("Vision", "5576");
 
         account.deposit(5000);
 
@@ -89,9 +84,7 @@ public class AccountTest {
 
     @Test
     public void testThatYouCannotWithdrawMoreThanWhatYouHaveWithWrongPin() {
-        AccountCreation account = new AccountCreation();
-
-        account.setPin("9261");
+        AccountCreation account = new AccountCreation("Vision", "5576");
 
         account.deposit(50_000);
 
@@ -99,17 +92,15 @@ public class AccountTest {
 
     }
 
-//    @Test
-//    public void testThatYouCannotCheckBalanceWithWrongPin() {
-//        AccountCreation account = new AccountCreation();
-//
-//        account.setPin("9261");
-//
-//        account.getBalance();
-//
-//        assertThrows(IllegalArgumentException.class, () -> account.withdrawal(10_000, "9266"));
-//
-//    }
+    @Test
+    public void testThatYouCannotCheckBalanceWithWrongPin() {
+        AccountCreation account = new AccountCreation("Vision", "5576");
+
+
+        assertThrows(IllegalArgumentException.class, () -> account.getBalance("2345"));
+
+
+    }
 
 
 

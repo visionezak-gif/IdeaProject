@@ -3,12 +3,29 @@ package myAccount;
 //package myAccount;
 
 public class AccountCreation {
+    private double balance = 0.0;
+    private String pin;
+    private String accountName;
+    private String accountNumber;
 
-        public int balance = 0;
-        private String pin;
+        public AccountCreation(String accountName, String pin){
+            this.pin = pin;
+            this.accountName = accountName;
+        }
+
+        public String getAccountName() {
+            return accountName;
+        }
+
+        public void setAccountName(String accountName) {
+            this.accountName = accountName;
+        }
 
 
-        public int getBalance() {
+        public double getBalance(String passcode) {
+            if (!passcode.equals(pin)) {
+                throw new IllegalArgumentException("Incorrect pin");
+            }
             return balance;
         }
 
@@ -33,7 +50,15 @@ public class AccountCreation {
 
         }
 
-    public void setPin(String pin) {
+        public void setPin(String pin) {
         this.pin = pin;
     }
+
+        public String getAccountNumber(){
+            return accountNumber;
+        }
+
+        public void setAccountNumber(String accountNumber){
+            this.accountNumber = accountNumber;
+        }
 }
