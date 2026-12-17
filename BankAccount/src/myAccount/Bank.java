@@ -6,15 +6,15 @@ import java.util.List;
 public class Bank {
     private String bankName;
     private int accountNumber = 1000;
-    private List<AccountCreation> accounts = new ArrayList<>();
+    private List<Account> accounts = new ArrayList<>();
 
     public Bank(String bankName){
         this.bankName = bankName;
     }
 
 
-    public AccountCreation createAccount(String name, String pin) {
-        AccountCreation accountCreation = new AccountCreation(name, pin);
+    public Account createAccount(String name, String pin) {
+        Account accountCreation = new Account(name, pin);
 
         accountCreation.setAccountNumber(++accountNumber + "");
 
@@ -27,8 +27,8 @@ public class Bank {
         return accounts.size();
     }
 
-    public AccountCreation findAccountByAccountNumber(String accountNumber){
-        for(AccountCreation accountCreation : accounts){
+    public Account findAccountByAccountNumber(String accountNumber){
+        for(Account accountCreation : accounts){
             if (accountCreation.getAccountNumber().equals(accountNumber)){
                 return accountCreation;
             }

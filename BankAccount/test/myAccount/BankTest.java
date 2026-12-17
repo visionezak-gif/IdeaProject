@@ -11,7 +11,7 @@ public class BankTest {
         Bank bank = new Bank("GTB");
 
 
-        AccountCreation account = bank.createAccount("Vision", "2234");
+        Account account = bank.createAccount("Vision", "2234");
 
         assertEquals("Vision", account.getAccountName());
     }
@@ -21,7 +21,7 @@ public class BankTest {
         Bank bank = new Bank("GTB");
 
 
-        AccountCreation account = bank.createAccount("Vision", "2234");
+        Account account = bank.createAccount("Vision", "2234");
 
         assertEquals("Vision", account.getAccountName());
 
@@ -47,16 +47,16 @@ public class BankTest {
         Bank bank = new Bank("GTB");
 
 
-        AccountCreation accountOne =  bank.createAccount("Vision", "2234");
+        Account accountOne =  bank.createAccount("Vision", "2234");
 
 
-        AccountCreation accountTwo =  bank.createAccount("Gbemi", "2634");
+        Account accountTwo =  bank.createAccount("Gbemi", "2634");
 
-        AccountCreation accountThree =  bank.createAccount("Cl", "3634");
+        Account accountThree =  bank.createAccount("Cl", "3634");
 
         assertEquals(3, bank.getNumberOfAccount());
 
-        AccountCreation account = bank.findAccountByAccountNumber(accountTwo.getAccountNumber());
+        Account account = bank.findAccountByAccountNumber(accountTwo.getAccountNumber());
         assertEquals("Gbemi", account.getAccountName());
     }
 
@@ -64,7 +64,7 @@ public class BankTest {
     public void testThatIHaveABankAndMyAccountIsZero(){
         Bank bank = new Bank("GTB");
 
-        AccountCreation accountOne =  bank.createAccount("Vision", "2234");
+        Account accountOne =  bank.createAccount("Vision", "2234");
 
         assertEquals(0, bank.getBalance(accountOne.getAccountNumber(), "2234"));
 

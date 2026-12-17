@@ -40,6 +40,8 @@ public class MyArrayList {
         }
 
         numberOfElement--;
+        elements[numberOfElement] = null;
+
 
     }
 

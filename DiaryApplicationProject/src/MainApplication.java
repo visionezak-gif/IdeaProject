@@ -23,10 +23,14 @@ public class MainApplication {
                  ----------------------------------------
                  Select one Option:
                 """;
+                
+                while(true){
         System.out.println(displaySource);
         int mainMenuChoice = input.nextInt();
         input.nextLine();
 
+			
+			
         switch (mainMenuChoice) {
             case 1: {System.out.println("Enter user name: ");
                     String username = input.nextLine();
@@ -36,7 +40,7 @@ public class MainApplication {
                 diaries.add(username, password);
 
                 System.out.println("Diary created successfully!");}
-            System.out.println(displaySource);
+//            System.out.println(displaySource);
                 break;
 
             case 2:{
@@ -69,6 +73,8 @@ public class MainApplication {
             }break;
 
         }
+        
     }
-}
+ }
 
+}

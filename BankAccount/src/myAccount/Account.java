@@ -2,13 +2,13 @@ package myAccount;
 
 //package myAccount;
 
-public class AccountCreation {
+public class Account {
     private double balance = 0.0;
     private String pin;
     private String accountName;
     private String accountNumber;
 
-        public AccountCreation(String accountName, String pin){
+        public Account(String accountName, String pin){
             this.pin = pin;
             this.accountName = accountName;
         }
