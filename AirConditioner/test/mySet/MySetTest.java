@@ -33,10 +33,10 @@ public class MySetTest {
     }
 
     @Test
-    public void testThatMySetCanAddOneElement() {
+    public void testThatMySetCanAddOneElement_AnsSetIsIncreasedByOne() {
         set.add("DEO");
 
-        assertTrue(set.add("Vision"));
+        assertEquals(1, set.size());
     }
 
 
