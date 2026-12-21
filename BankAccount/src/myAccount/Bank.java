@@ -13,14 +13,13 @@ public class Bank {
     }
 
 
-    public Account createAccount(String name, String pin) {
-        Account accountCreation = new Account(name, pin);
+    public void createAccount(Account account) {
 
-        accountCreation.setAccountNumber(++accountNumber + "");
+        account.setAccountNumber( "" + (++accountNumber) );
 
-        accounts.add(accountCreation);
+        accounts.add(account);
 
-        return accountCreation;
+
     }
 
     public int getNumberOfAccount() {
@@ -28,15 +27,49 @@ public class Bank {
     }
 
     public Account findAccountByAccountNumber(String accountNumber){
-        for(Account accountCreation : accounts){
-            if (accountCreation.getAccountNumber().equals(accountNumber)){
-                return accountCreation;
-            }
-        }
+
+        for(Account account : accounts){
+
+            if (account.getAccountNumber().equals(accountNumber)){
+                return account;
+               }
+
+              }
+
         throw new IllegalArgumentException("Account not found");
     }
 
-//    public double getBalance(String accountNumber, String pin) {
-//        return 0;
-//    }
+    public double getBalance(String accountNumber, String pin) {
+
+
+        Account account = findAccountByAccountNumber(accountNumber);
+
+            return account.getBalance(pin);
+
+    }
+
+    public void withdrawal(String accountNumber, int amount, String pin ) {
+        Account account = findAccountByAccountNumber(accountNumber);
+        account.withdrawal(amount, pin);
+    }
+
+    public void deposit(String accountNumber, int amount){
+
+        Account account = findAccountByAccountNumber(accountNumber);
+        account.deposit(amount);
+    }
+
+
+    public void transfer( String sender,  String receiver, int amount, String pin) {
+        Account senderAccount = findAccountByAccountNumber(sender);
+        Account recieverAccount = findAccountByAccountNumber(receiver);
+
+
+        senderAccount.withdrawal(amount, pin);
+
+            recieverAccount.deposit(amount);
+
+
+
+    }
 }

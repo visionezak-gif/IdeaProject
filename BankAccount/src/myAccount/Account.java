@@ -11,6 +11,7 @@ public class Account {
         public Account(String accountName, String pin){
             this.pin = pin;
             this.accountName = accountName;
+//            this.accountNumber = accountNumber;
         }
 
         public String getAccountName() {
@@ -30,17 +31,19 @@ public class Account {
         }
 
         public void deposit(int amount) {
-            if(amount > balance) balance += amount;
+            if(amount <= 0) throw new IllegalArgumentException("Amount must be greater than zero (0)");
+
+            balance+=amount;
 
         }
 
         public void withdrawal(int amount, String password) {
-            if(!password.equals(pin)){
+            if (!password.equals(pin)) {
                 throw new IllegalArgumentException("Wrong pin");
             }
-            if(amount < balance) balance -= amount;
+            if (balance >= amount){ balance -= amount;
 
-            if(amount > balance){
+             }else{
                 throw new IllegalArgumentException("Insufficient funds");
             }
         }
@@ -60,5 +63,9 @@ public class Account {
 
         public void setAccountNumber(String accountNumber){
             this.accountNumber = accountNumber;
+        }
+
+        public String getPin(){
+            return this.pin;
         }
 }
