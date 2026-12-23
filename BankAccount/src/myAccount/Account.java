@@ -2,6 +2,9 @@ package myAccount;
 
 //package myAccount;
 
+import exceptions.IncorrectPinException;
+import exceptions.InsufficientFundException;
+
 public class Account {
     private double balance = 0.0;
     private String pin;
@@ -25,7 +28,7 @@ public class Account {
 
         public double getBalance(String passcode) {
             if (!passcode.equals(pin)) {
-                throw new IllegalArgumentException("Incorrect pin");
+                throw new IncorrectPinException("Incorrect pin");
             }
             return balance;
         }
@@ -39,12 +42,12 @@ public class Account {
 
         public void withdrawal(int amount, String password) {
             if (!password.equals(pin)) {
-                throw new IllegalArgumentException("Wrong pin");
+                throw new IncorrectPinException("Wrong pin");
             }
             if (balance >= amount){ balance -= amount;
 
              }else{
-                throw new IllegalArgumentException("Insufficient funds");
+                throw new InsufficientFundException("Insufficient funds");
             }
         }
 

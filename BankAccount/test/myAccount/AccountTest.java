@@ -1,6 +1,7 @@
 package myAccount;
 
 
+import exceptions.IncorrectPinException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -66,7 +67,7 @@ public class AccountTest {
     public void testThatYouCannotWithdrawMoneyWithoutPin() {
         Account account = new Account("Vision", "5576");
 
-        assertThrows(IllegalArgumentException.class, () -> account.withdrawal(10_000, "9251"));
+        assertThrows(IncorrectPinException.class, () -> account.withdrawal(10_000, "9251"));
 
 
     }
@@ -77,7 +78,7 @@ public class AccountTest {
 
         account.deposit(5000);
 
-        assertThrows(IllegalArgumentException.class, () -> account.withdrawal(10_000, "9261"));
+        assertThrows(IncorrectPinException.class, () -> account.withdrawal(10_000, "9261"));
 
     }
 
@@ -88,7 +89,7 @@ public class AccountTest {
 
         account.deposit(50_000);
 
-        assertThrows(IllegalArgumentException.class, () -> account.withdrawal(10_000, "9266"));
+        assertThrows(IncorrectPinException.class, () -> account.withdrawal(10_000, "9266"));
 
     }
 
@@ -97,7 +98,7 @@ public class AccountTest {
         Account account = new Account("Vision", "5576");
 
 
-        assertThrows(IllegalArgumentException.class, () -> account.getBalance("2345"));
+        assertThrows(IncorrectPinException.class, () -> account.getBalance("2345"));
 
 
     }
